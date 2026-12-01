@@ -1,0 +1,26 @@
+---
+import { projectPath, type Project } from '../content/projects';
+import ResourceLinks from './ResourceLinks.astro';
+interface Props { projects: Project[]; heading?: string }
+const { projects, heading } = Astro.props;
+---
+{projects.length > 0 && (
+  <div class={heading ? 'more-work' : undefined}>
+    {heading && <h3>{heading}</h3>}
+    <ul class:list={{ 'project-list': !heading }}>
+      {projects.map(project => {
+        const { title, summary, year, links } = project.data;
+        const href = projectPath(project);
+        const Heading = heading ? 'h4' : 'h2';
+        return <li>
+          {heading && <span class="meta">{year}</span>}
+          <div>
+            <Heading>{href ? <a class="project-title" href={href}>{title}</a> : title}</Heading>
+            <p>{summary}</p>
+            <ResourceLinks links={links} />
+          </div>
+        </li>;
+      })}
+    </ul>
+  </div>
+)}

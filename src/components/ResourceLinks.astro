@@ -1,0 +1,17 @@
+---
+interface Props {
+  links: { label: string; href: string }[];
+  buttons?: boolean;
+}
+const { links, buttons = false } = Astro.props;
+---
+{links.length > 0 && (
+  <div class:list={['links', { resources: buttons }]}>
+    {links.map(({ label, href }) => {
+      const separateTab = /^(?:https?:)?\/\//i.test(href) || /\.pdf(?:[?#]|$)/i.test(href);
+      return <a href={href} target={separateTab ? '_blank' : undefined}
+        rel={separateTab ? 'noopener noreferrer' : undefined}
+        aria-label={separateTab ? `${label} (opens in a new tab)` : undefined}>{label}</a>;
+    })}
+  </div>
+)}

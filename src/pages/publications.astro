@@ -1,0 +1,13 @@
+---
+import Publications from '../components/Publications.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const description = 'Research papers, preprints, and academic theses by Mohammed Nagdi.';
+---
+<SiteLayout title="Publications" description={description}>
+  <header class="page-heading">
+    <h1>Publications</h1>
+    <p>{description}</p>
+  </header>
+  <Publications />
+</SiteLayout>

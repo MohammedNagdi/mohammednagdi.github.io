@@ -1,0 +1,24 @@
+---
+import { render } from 'astro:content';
+import type { Project } from '../content/projects';
+import ProjectFigure from '../components/ProjectFigure.astro';
+import ResourceLinks from '../components/ResourceLinks.astro';
+import SiteLayout from './SiteLayout.astro';
+interface Props { project: Project }
+const { project } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, figure, links } = project.data;
+const section = project.collection === 'research' ? 'Research' : 'Engineering';
+---
+<SiteLayout title={title} description={summary}>
+  <article>
+    <header class="page-heading">
+      <p><a href={`/${project.collection}/`}>{section}</a></p>
+      <h1>{title}</h1>
+      <p>{summary}</p>
+      <ResourceLinks links={links} />
+    </header>
+    {figure && <ProjectFigure figure={figure} detail />}
+    <div class="prose"><Content /></div>
+  </article>
+</SiteLayout>

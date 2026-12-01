@@ -1,0 +1,15 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import ProjectList from '../components/ProjectList.astro';
+import { getProjects } from '../content/projects';
+
+const description = 'Research on forecasting nonlinear dynamical systems, AI for science, and reinforcement learning.';
+const projects = await getProjects('research');
+---
+<SiteLayout title="Research" description={description}>
+  <header class="page-heading">
+    <h1>Research</h1>
+    <p>{description}</p>
+  </header>
+  <ProjectList projects={projects} />
+</SiteLayout>

@@ -1,0 +1,47 @@
+---
+import Navigation from '../components/Navigation.astro';
+import '../styles/site.css';
+
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+}
+const { title, description, home = false } = Astro.props;
+const pageTitle = home ? title : `${title} · Mohammed Nagdi`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const mainId = home ? 'home' : 'main';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/assets/portrait.jpg', Astro.site)} />
+    <meta property="og:image:alt" content="Mohammed Nagdi in graduation robes" />
+  </head>
+  <body>
+    <a class="skip" href={`#${mainId}`}>Skip to main content</a>
+    {!home && <header class="inner-header wrap">
+      <a href="/">Mohammed Nagdi</a>
+      <Navigation />
+    </header>}
+    <main id={mainId} class:list={['wrap', { 'page-content': !home }]} tabindex="-1">
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap">
+        <div class="links"><a href="mailto:mohammednagdi4@gmail.com">Get in touch</a></div>
+        <p>Mohammed Nagdi</p>
+      </div>
+    </footer>
+  </body>
+</html>

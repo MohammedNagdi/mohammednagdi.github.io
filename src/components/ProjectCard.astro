@@ -1,0 +1,17 @@
+---
+import { projectPath, type Project } from '../content/projects';
+import ProjectFigure from './ProjectFigure.astro';
+import ResourceLinks from './ResourceLinks.astro';
+
+interface Props { project: Project }
+const { project } = Astro.props;
+const { title, summary, meta, figure, links } = project.data;
+const href = projectPath(project);
+---
+<article>
+  {figure && <ProjectFigure figure={figure} />}
+  <h3>{href ? <a class="project-title" href={href}>{title}</a> : title}</h3>
+  <p class="summary">{summary}</p>
+  {meta && <p class="meta">{meta}</p>}
+  <ResourceLinks links={links} buttons />
+</article>

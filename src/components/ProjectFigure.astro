@@ -1,0 +1,15 @@
+---
+import type { Project } from '../content/projects';
+interface Props {
+  figure: NonNullable<Project['data']['figure']>;
+  detail?: boolean;
+}
+const { figure, detail = false } = Astro.props;
+---
+<figure class:list={{ 'detail-figure': detail }}>
+  <div class:list={['media', figure.style]}>
+    <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height}
+      loading={detail ? 'eager' : 'lazy'} decoding="async" />
+  </div>
+  <figcaption>{figure.caption}</figcaption>
+</figure>

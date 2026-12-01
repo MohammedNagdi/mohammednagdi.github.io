@@ -1,0 +1,51 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import HomeIntro from '../components/HomeIntro.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import ProjectList from '../components/ProjectList.astro';
+import Publications from '../components/Publications.astro';
+import AboutDetails from '../components/AboutDetails.astro';
+import { getProjects, projectPath } from '../content/projects';
+
+const [research, engineering] = await Promise.all([getProjects('research'), getProjects('engineering')]);
+const featuredResearch = research.filter(({ data }) => data.featured).slice(0, 3);
+const featuredEngineering = engineering.filter(({ data }) => data.featured);
+const [leadEngineering, ...engineeringHighlights] = featuredEngineering;
+---
+<SiteLayout home title="Mohammed Nagdi · AI Researcher & Software Engineer"
+  description="Research in dynamical systems and machine learning, and engineering work on production software and telecom integration.">
+  <HomeIntro />
+  <div id="projects">
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="section-header"><h2 id="research-title">Featured <span>research</span></h2></div>
+      <div class="work research-grid">
+        {featuredResearch.map(project => <ProjectCard project={project} />)}
+      </div>
+      <ProjectList projects={research.filter(project => !featuredResearch.includes(project))} heading="More research" />
+    </section>
+    <section class="section" id="engineering" aria-labelledby="engineering-title">
+      <div class="section-header"><h2 id="engineering-title">Featured <span>engineering</span></h2></div>
+      <div class="work case-cards">
+        {leadEngineering && <ProjectCard project={leadEngineering} />}
+        <ul class="case-list">
+          {engineeringHighlights.map(project => {
+            const href = projectPath(project);
+            return <li>
+              <h3>{href ? <a class="project-title" href={href}>{project.data.title}</a> : project.data.title}</h3>
+              <p>{project.data.summary}</p>
+            </li>;
+          })}
+        </ul>
+      </div>
+      <ProjectList projects={engineering.filter(project => !featuredEngineering.includes(project))} heading="More engineering work" />
+    </section>
+  </div>
+  <section class="section" id="publications" aria-labelledby="publications-title">
+    <div class="section-header"><h2 id="publications-title">Selected <span>publications</span></h2></div>
+    <Publications limit={3} />
+  </section>
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="section-header"><h2 id="about-title">About</h2></div>
+    <AboutDetails />
+  </section>
+</SiteLayout>

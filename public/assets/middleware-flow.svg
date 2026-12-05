@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" fill="none">
+  <title>WSO2 middleware integration concept</title>
+  <desc>A middleware layer connects telecom charging and billing systems. This is a conceptual illustration.</desc>
+  <rect width="720" height="360" rx="16" fill="#f4faf9"/>
+  <path d="M230 180h60m140 0h60" stroke="#29867b" stroke-width="2"/>
+  <g fill="#fff" stroke="#8bbcb5" stroke-width="1.5">
+    <rect x="50" y="135" width="180" height="90" rx="12"/>
+    <rect x="290" y="105" width="140" height="150" rx="12"/>
+    <rect x="490" y="135" width="180" height="90" rx="12"/>
+  </g>
+  <g fill="#1b625c" font-family="system-ui, sans-serif" text-anchor="middle">
+    <text x="140" y="176" font-size="20">Charging</text>
+    <text x="140" y="201" font-size="16">systems</text>
+    <text x="360" y="168" font-size="24" font-weight="600">WSO2</text>
+    <text x="360" y="198" font-size="16">Middleware</text>
+    <text x="580" y="176" font-size="20">Billing</text>
+    <text x="580" y="201" font-size="16">systems</text>
+  </g>
+</svg>

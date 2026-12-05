@@ -1,5 +1,5 @@
 ---
-import { render } from 'astro:content';
+import { getCollection, render } from 'astro:content';
 import type { Project } from '../content/projects';
 import ProjectFigure from '../components/ProjectFigure.astro';
 import ResourceLinks from '../components/ResourceLinks.astro';
@@ -7,18 +7,36 @@ import SiteLayout from './SiteLayout.astro';
 interface Props { project: Project }
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, figure, links } = project.data;
-const section = project.collection === 'research' ? 'Research' : 'Engineering';
+const { title, summary, year, links } = project.data;
+const figure = project.data.detailFigure ?? project.data.figure;
+const publication = project.collection === 'research'
+  ? (await getCollection('publications')).find(publication => publication.id === project.id)
+  : undefined;
+const paper = publication?.data;
+const pageTitle = paper?.title ?? title;
 ---
-<SiteLayout title={title} description={summary}>
-  <article>
-    <header class="page-heading">
-      <p><a href={`/${project.collection}/`}>{section}</a></p>
-      <h1>{title}</h1>
-      <p>{summary}</p>
-      <ResourceLinks links={links} />
+<SiteLayout title={pageTitle} description={summary}>
+  <article class:list={{ 'paper-page': paper }}>
+    <header class={paper ? 'paper-header' : 'page-heading'}>
+      <h1>{pageTitle}</h1>
+      {paper ? <>
+        <p class="paper-venue">{paper.venue} · {paper.year}{paper.status === 'Preprint' && ' · Preprint'}</p>
+        <ul class="paper-authors" aria-label="Authors">
+          {paper.authors.map(author => <li>{author === 'Mohammed Nagdi' ? <a href="/about/">{author}</a> : author}</li>)}
+        </ul>
+      </> : <p>{summary}</p>}
+      {!paper && year && <time class="project-year" datetime={String(year)}>{year}</time>}
+      <ResourceLinks links={links} context={pageTitle} />
     </header>
+    {paper?.abstract && <section class="paper-summary prose" aria-labelledby="paper-summary-title">
+      <h2 id="paper-summary-title">Research summary</h2>
+      <p>{paper.abstract}</p>
+    </section>}
     {figure && <ProjectFigure figure={figure} detail />}
-    <div class="prose"><Content /></div>
+    <div class:list={['prose', { 'paper-content': paper }]}><Content /></div>
+    {paper?.bibtex && <section class="paper-citation prose" aria-labelledby="citation-title">
+      <h2 id="citation-title">BibTeX</h2>
+      <pre><code>{paper.bibtex}</code></pre>
+    </section>}
   </article>
 </SiteLayout>

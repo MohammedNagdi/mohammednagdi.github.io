@@ -1,28 +1,26 @@
 ---
 title: "Well for the Cell"
-summary: "A public explorer for browsing whole-cell simulation results and comparing trajectories from published runs."
-meta: "AI for science · Interactive demo"
-year: 2025
+summary: "An interactive platform for exploring E. coli genes, regulatory networks, and published whole-cell simulation results."
+year: 2026
 featured: 2
 links:
   - label: "Demo"
     href: "https://safrot-wcecoli-explorer.hf.space/"
-  - label: "Model fork"
-    href: "https://github.com/MohammedNagdi/wcEcoli"
-  - label: "Upstream model"
-    href: "https://github.com/CovertLab/wcEcoli"
+  - label: "Code"
+    href: "https://github.com/MohammedNagdi/wcEcoli/tree/interface"
 figure:
-  src: /assets/explorer.webp
-  alt: "The public wcEcoli Explorer displaying simulation results."
-  caption: "Results view · wcEcoli Explorer"
-  width: 1440
-  height: 1100
+  src: /assets/genome-map-dark.jpg
+  alt: "Dark-theme circular chromosome map for E. coli K-12 MG1655 in the wcEcoli Explorer."
+  caption: "Chromosome map · wcEcoli Explorer"
+  width: 792
+  height: 730
+  style: genome
 ---
 
 ## What the explorer shows
 
-The public interface lets readers inspect outputs from published simulation runs and compare how simulated quantities change over time. The figure shows the results view.
+The public interface lets readers inspect outputs from published simulation runs and compare how simulated quantities change over time. The figure shows the explorer’s circular chromosome map for E. coli K-12 MG1655.
 
 ## Model credit
 
-The explorer presents output from the wcEcoli model. The upstream CovertLab project provides the original model, and the linked fork gives the repository context for this work.
+The explorer presents output from the [upstream wcEcoli model](https://github.com/CovertLab/wcEcoli) developed by CovertLab. The Code link above opens the interface branch for this work.

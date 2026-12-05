@@ -1,17 +1,32 @@
 ---
+import ResourceIcon from "./ResourceIcon.astro";
+
 interface Props {
   links: { label: string; href: string }[];
   buttons?: boolean;
+  context?: string;
 }
-const { links, buttons = false } = Astro.props;
+const { links, buttons = true, context } = Astro.props;
+const actionOrder = [/^project$/i, /^demo\b/i, /\b(?:pdf|paper|preprint)\b/i, /^(?:code|model fork)\b/i];
+function actionRank(label: string) {
+  const rank = actionOrder.findIndex(pattern => pattern.test(label));
+  return rank === -1 ? actionOrder.length : rank;
+}
+const actions = [...links].sort((a, b) => actionRank(a.label) - actionRank(b.label));
 ---
 {links.length > 0 && (
   <div class:list={['links', { resources: buttons }]}>
-    {links.map(({ label, href }) => {
+    {actions.map(({ label, href }) => {
       const separateTab = /^(?:https?:)?\/\//i.test(href) || /\.pdf(?:[?#]|$)/i.test(href);
-      return <a href={href} target={separateTab ? '_blank' : undefined}
-        rel={separateTab ? 'noopener noreferrer' : undefined}
-        aria-label={separateTab ? `${label} (opens in a new tab)` : undefined}>{label}</a>;
+      const accessibleLabel = context ? `${label} for ${context}` : label;
+      return (
+        <a href={href} target={separateTab ? '_blank' : undefined}
+          rel={separateTab ? 'noopener noreferrer' : undefined}
+          aria-label={separateTab ? `${accessibleLabel} (opens in a new tab)` : context ? accessibleLabel : undefined}>
+          <ResourceIcon label={label} />
+          {label}
+        </a>
+      );
     })}
   </div>
 )}

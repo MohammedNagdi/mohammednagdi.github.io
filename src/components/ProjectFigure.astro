@@ -3,13 +3,18 @@ import type { Project } from '../content/projects';
 interface Props {
   figure: NonNullable<Project['data']['figure']>;
   detail?: boolean;
+  href?: string;
+  projectTitle?: string;
+  showCaption?: boolean;
 }
-const { figure, detail = false } = Astro.props;
+const { figure, detail = false, href, projectTitle, showCaption = true } = Astro.props;
+const Frame = href ? 'a' : 'div';
 ---
 <figure class:list={{ 'detail-figure': detail }}>
-  <div class:list={['media', figure.style]}>
+  <Frame class:list={['media', figure.style]} href={href}
+    aria-label={href ? `View ${projectTitle} project` : undefined}>
     <img src={figure.src} alt={figure.alt} width={figure.width} height={figure.height}
       loading={detail ? 'eager' : 'lazy'} decoding="async" />
-  </div>
-  <figcaption>{figure.caption}</figcaption>
+  </Frame>
+  {showCaption && figure.caption && <figcaption>{figure.caption}</figcaption>}
 </figure>

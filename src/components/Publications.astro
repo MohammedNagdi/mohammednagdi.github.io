@@ -1,17 +1,17 @@
 ---
 import { getCollection } from 'astro:content';
 import ResourceLinks from './ResourceLinks.astro';
-interface Props { limit?: number }
-const { limit } = Astro.props;
+interface Props { limit?: number; headingLevel?: 2 | 3 }
+const { limit, headingLevel = limit ? 3 : 2 } = Astro.props;
 const publications = (await getCollection('publications'))
   .sort((a, b) => b.data.year - a.data.year || a.data.title.localeCompare(b.data.title));
-const Heading = limit ? 'h3' : 'h2';
+const Heading = headingLevel === 3 ? 'h3' : 'h2';
 ---
 <ol class="papers">
   {(limit ? publications.slice(0, limit) : publications).map(({ data }) => <li>
     <p class="meta">{data.year} · {data.status}</p>
     <div>
-      <Heading>{data.title}</Heading>
+      <Heading class="publication-title">{data.title}</Heading>
       <p>{data.authors.join(', ')} · {data.venue}</p>
       <ResourceLinks links={data.links} />
     </div>

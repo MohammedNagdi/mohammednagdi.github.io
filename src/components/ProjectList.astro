@@ -6,18 +6,18 @@ const { projects, heading } = Astro.props;
 ---
 {projects.length > 0 && (
   <div class={heading ? 'more-work' : undefined}>
-    {heading && <h3>{heading}</h3>}
-    <ul class:list={{ 'project-list': !heading }}>
+    {heading && <h3 class="component-heading">{heading}</h3>}
+    <ul class="project-list">
       {projects.map(project => {
         const { title, summary, year, links } = project.data;
         const href = projectPath(project);
         const Heading = heading ? 'h4' : 'h2';
-        return <li>
-          {heading && <span class="meta">{year}</span>}
+        return <li class="project-list-item">
           <div>
-            <Heading>{href ? <a class="project-title" href={href}>{title}</a> : title}</Heading>
-            <p>{summary}</p>
-            <ResourceLinks links={links} />
+            <Heading class="project-list-title">{href ? <a class="project-title" href={href}>{title}</a> : title}</Heading>
+            <p class="project-summary">{summary}</p>
+            {year && <time class="project-year" datetime={String(year)}>{year}</time>}
+            <ResourceLinks links={links} context={title} />
           </div>
         </li>;
       })}

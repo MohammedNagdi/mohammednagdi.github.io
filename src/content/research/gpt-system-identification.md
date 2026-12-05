@@ -1,6 +1,6 @@
 ---
 title: "Building a GPT for System Identification"
-summary: "My Edinburgh MSc thesis combined Koopman autoencoders and Kolmogorov–Arnold Networks with GPT-style sequence modelling for multivariate forecasts."
+summary: "Building a transformer model to forecast the dynamics of a synthetic biological network, using Kolmogorov–Arnold networks within a Koopman embedding architecture."
 year: 2024
 links:
   - label: "Thesis PDF"

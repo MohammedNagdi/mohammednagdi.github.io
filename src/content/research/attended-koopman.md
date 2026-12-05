@@ -1,11 +1,10 @@
 ---
 title: "Attended-Koopman"
-summary: "Attention-free latent memory and dynamic re-encoding in a Koopman autoencoder to reduce drift in long-horizon forecasts."
-meta: "Scientific machine learning · arXiv preprint"
+summary: "Learning nonlinear dynamics with Koopman autoencoders, attention-free latent memory, and dynamic re-encoding to reduce error accumulation in long-horizon forecasts."
 year: 2026
 featured: 1
 links:
-  - label: "Preprint"
+  - label: "Paper"
     href: "https://arxiv.org/abs/2606.23957"
   - label: "Code"
     href: "https://github.com/MohammedNagdi/Attended-Koopman"

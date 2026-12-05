@@ -1,15 +1,23 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
 import ProjectList from '../components/ProjectList.astro';
 import { getProjects } from '../content/projects';
 
 const description = 'Case studies in production machine learning, telecom integration, and software reliability.';
 const projects = await getProjects('engineering');
+const featured = projects.filter(({ data }) => data.featured && data.figure).slice(0, 2);
+const otherProjects = projects.filter(project => !featured.includes(project));
 ---
 <SiteLayout title="Engineering" description={description}>
   <header class="page-heading">
     <h1>Engineering</h1>
     <p>{description}</p>
   </header>
-  <ProjectList projects={projects} />
+  <div class="work engineering-grid">
+    {featured.map(project => <ProjectCard project={project} headingLevel={2} />)}
+  </div>
+  <div class="secondary-work">
+    <ProjectList projects={otherProjects} />
+  </div>
 </SiteLayout>

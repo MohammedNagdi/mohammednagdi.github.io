@@ -3,12 +3,13 @@ import AboutDetails from '../components/AboutDetails.astro';
 import ResourceLinks from '../components/ResourceLinks.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 
-const description = 'Mohammed Nagdi is an AI researcher and software engineer working on dynamical systems and telecom integration.';
+const description = 'Mohammed Nagdi is an AI researcher and software engineer working on time-series forecasting, reinforcement learning, and production systems.';
+const introduction = 'I’m an AI researcher and software engineer working on time-series forecasting, reinforcement learning, and production systems.';
 ---
 <SiteLayout title="About" description={description}>
   <header class="page-heading">
     <h1>About</h1>
-    <p>{description}</p>
+    <p>{introduction}</p>
     <ResourceLinks links={[{ label: 'CV PDF', href: '/files/Mohammed_Nagdi_CV.pdf' }]} />
   </header>
   <AboutDetails />

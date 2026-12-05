@@ -3,6 +3,14 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const link = z.object({ label: z.string(), href: z.string() });
+const figure = z.object({
+    src: z.string(),
+    alt: z.string(),
+    caption: z.string().optional(),
+    width: z.number().int().positive(),
+    height: z.number().int().positive(),
+    style: z.enum(['plot', 'illustration', 'case-figure', 'genome']).optional(),
+});
 const project = z.object({
   title: z.string(),
   summary: z.string(),
@@ -10,14 +18,8 @@ const project = z.object({
   year: z.number().int().optional(),
   featured: z.number().int().positive().optional(),
   links: z.array(link).default([]),
-  figure: z.object({
-    src: z.string(),
-    alt: z.string(),
-    caption: z.string(),
-    width: z.number().int().positive(),
-    height: z.number().int().positive(),
-    style: z.enum(['plot', 'illustration', 'case-figure']).optional(),
-  }).optional(),
+  figure: figure.optional(),
+  detailFigure: figure.optional(),
 });
 
 export const collections = {
@@ -38,6 +40,8 @@ export const collections = {
       year: z.number().int(),
       status: z.string().min(1),
       links: z.array(link),
+      abstract: z.string().optional(),
+      bibtex: z.string().optional(),
     }),
   }),
 };

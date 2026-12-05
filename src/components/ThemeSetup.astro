@@ -1,0 +1,53 @@
+<script is:inline>
+  (() => {
+    const storageKey = 'mohammednagdi-theme';
+    const root = document.documentElement;
+    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+
+    function applyTheme(preference) {
+      if (preference === 'light' || preference === 'dark') {
+        root.dataset.theme = preference;
+      } else {
+        delete root.dataset.theme;
+      }
+    }
+
+    try {
+      applyTheme(localStorage.getItem(storageKey));
+    } catch {
+      // CSS follows the system when browser storage is unavailable.
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const control = document.getElementById('site-theme');
+      if (!control) return;
+
+      function syncControl() {
+        const dark = root.dataset.theme ? root.dataset.theme === 'dark' : systemTheme.matches;
+        control.setAttribute('aria-pressed', String(dark));
+        control.title = dark ? 'Switch to light theme' : 'Switch to dark theme';
+      }
+
+      syncControl();
+      control.hidden = false;
+      systemTheme.addEventListener('change', syncControl);
+      control.addEventListener('click', () => {
+        const next = control.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+        const updateTheme = () => {
+          applyTheme(next);
+          syncControl();
+        };
+        if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.startViewTransition(updateTheme);
+        } else {
+          updateTheme();
+        }
+        try {
+          localStorage.setItem(storageKey, next);
+        } catch {
+          // The current page can still use the selected theme.
+        }
+      });
+    }, { once: true });
+  })();
+</script>

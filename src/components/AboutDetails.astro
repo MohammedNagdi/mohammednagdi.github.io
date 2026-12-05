@@ -1,34 +1,62 @@
-<div class="details">
-  <div>
-    <h3 id="Skills">Research interests and technical focus</h3>
-    <p>I’m interested in how models can keep learning after deployment and how AI can help scientists test and interpret hypotheses.</p>
-    <ul>
-      <li>Continual learning and inference-time adaptation</li>
-      <li>Model reliability under distribution shift</li>
-      <li>Dynamical systems and time-series foundation models</li>
-      <li>AI for science and reinforcement learning</li>
-    </ul>
-    <h3 class="about-subheading" id="education">Education and community</h3>
-    <dl class="education">
+---
+interface Props { headingLevel?: 2 | 3 }
+const { headingLevel = 2 } = Astro.props;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+---
+<div class="about-details">
+  <section class="about-block about-wide" aria-labelledby="experiences">
+    <Heading class="component-heading" id="experiences">Experience</Heading>
+    <dl class="about-timeline">
+      <div>
+        <dt>Systems Integration Team Lead, Zain</dt>
+        <dd class="about-date">February 2026 – present</dd>
+        <dd class="about-summary">Lead middleware delivery and integrations for self-service APIs and payment gateways.</dd>
+      </div>
+      <div>
+        <dt>Researcher, University of Edinburgh</dt>
+        <dd class="about-date">2025</dd>
+        <dd class="about-summary">Collaborated with the Kutz Research Group on approaches to learning dynamical models.</dd>
+      </div>
+      <div>
+        <dt>Software Engineer, Zain</dt>
+        <dd class="about-date">2023–2026</dd>
+        <dd class="about-summary">Built APIs and middleware integrations across charging and billing systems.</dd>
+      </div>
+      <div>
+        <dt>SRE, QAST</dt>
+        <dd class="about-date">2021–2023</dd>
+        <dd class="about-summary">Worked on enterprise application reliability.</dd>
+      </div>
+    </dl>
+  </section>
+  <section class="about-block" aria-labelledby="education">
+    <Heading class="component-heading" id="education">Education</Heading>
+    <dl class="about-education">
       <div>
         <dt>MSc Artificial Intelligence</dt>
-        <dd>University of Edinburgh · 2023–2024</dd>
-        <dd>Google DeepMind Scholarship</dd>
+        <dd>University of Edinburgh · Class of 2024</dd>
       </div>
       <div>
         <dt>BSc Electrical and Electronics Engineering</dt>
-        <dd>University of Khartoum · 2014–2020</dd>
+        <dd>University of Khartoum · Class of 2020</dd>
       </div>
     </dl>
-    <p class="community">I co-organised IndabaX events in Sudan and served on the academic committee for the electrical and electronic engineering student exhibition.</p>
-  </div>
-  <div>
-    <h3 id="experiences">Experience</h3>
-    <dl class="experience">
-      <div><dt>Systems Integration Team Lead, Zain</dt><dd>February 2026 – present</dd><dd class="experience-note">Lead middleware delivery and integrations for self-service APIs and payment gateways.</dd></div>
-      <div><dt>Researcher, University of Edinburgh</dt><dd>2025</dd><dd class="experience-note">Collaborated with the Kutz Research Group on approaches to learning dynamical models.</dd></div>
-      <div><dt>Software Engineer, Zain</dt><dd>2023–2026</dd><dd class="experience-note">Built WSO2 APIs and integrations across charging and billing systems.</dd></div>
-      <div><dt>SRE, QAST</dt><dd>2021–2023</dd><dd class="experience-note">Worked on enterprise application reliability. Received the Q4 2022 Operational Challenge award.</dd></div>
-    </dl>
-  </div>
+  </section>
+  <section class="about-block" aria-labelledby="Skills">
+    <Heading class="component-heading" id="Skills">Research interests</Heading>
+    <p>I’m interested in how models can keep learning after deployment and how AI can help scientists test and interpret hypotheses.</p>
+    <ul>
+      <li>AI for science and reinforcement learning</li>
+      <li>Dynamical systems and time-series foundation models</li>
+      <li>Continual learning and inference-time adaptation</li>
+    </ul>
+  </section>
+  <section class="about-block about-wide" aria-labelledby="community">
+    <Heading class="component-heading" id="community">Awards and community</Heading>
+    <ul>
+      <li>Google DeepMind Scholarship for the MSc in Artificial Intelligence</li>
+      <li>QAST Operational Challenge award, Q4 2022</li>
+      <li>Co-organised IndabaX events in Sudan and served on the academic committee for the electrical and electronic engineering student exhibition</li>
+    </ul>
+  </section>
 </div>

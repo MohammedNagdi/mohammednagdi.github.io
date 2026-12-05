@@ -1,5 +1,7 @@
 ---
 import Navigation from '../components/Navigation.astro';
+import Footer from '../components/Footer.astro';
+import ThemeSetup from '../components/ThemeSetup.astro';
 import '../styles/site.css';
 
 interface Props {
@@ -16,6 +18,8 @@ const mainId = home ? 'home' : 'main';
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="color-scheme" content="light dark" />
+    <ThemeSetup />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
@@ -28,20 +32,14 @@ const mainId = home ? 'home' : 'main';
     <meta property="og:image" content={new URL('/assets/portrait.jpg', Astro.site)} />
     <meta property="og:image:alt" content="Mohammed Nagdi in graduation robes" />
   </head>
-  <body>
+  <body id="top">
     <a class="skip" href={`#${mainId}`}>Skip to main content</a>
     {!home && <header class="inner-header wrap">
-      <a href="/">Mohammed Nagdi</a>
-      <Navigation />
+      <Navigation compact />
     </header>}
-    <main id={mainId} class:list={['wrap', { 'page-content': !home }]} tabindex="-1">
+    <main id={mainId} class:list={['wrap', { 'page-content': !home }]} data-section={Astro.url.pathname.split("/")[1] || "home"} tabindex="-1">
       <slot />
     </main>
-    <footer>
-      <div class="wrap">
-        <div class="links"><a href="mailto:mohammednagdi4@gmail.com">Get in touch</a></div>
-        <p>Mohammed Nagdi</p>
-      </div>
-    </footer>
+    <Footer />
   </body>
 </html>

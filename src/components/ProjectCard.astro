@@ -3,15 +3,22 @@ import { projectPath, type Project } from '../content/projects';
 import ProjectFigure from './ProjectFigure.astro';
 import ResourceLinks from './ResourceLinks.astro';
 
-interface Props { project: Project }
-const { project } = Astro.props;
-const { title, summary, meta, figure, links } = project.data;
+interface Props { project: Project; headingLevel?: 2 | 3 }
+const { project, headingLevel = 3 } = Astro.props;
+const { title, summary, year, figure, links } = project.data;
 const href = projectPath(project);
+const titleId = `card-${project.collection}-${project.id}`;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+const actions = [...links];
+if (href) actions.unshift({ label: 'Project', href });
 ---
-<article>
-  {figure && <ProjectFigure figure={figure} />}
-  <h3>{href ? <a class="project-title" href={href}>{title}</a> : title}</h3>
-  <p class="summary">{summary}</p>
-  {meta && <p class="meta">{meta}</p>}
-  <ResourceLinks links={links} buttons />
+<!-- Card structure adapted from Fred Hohman's MIT-licensed website. See THIRD_PARTY_NOTICES.md. -->
+<article class="project-card" aria-labelledby={titleId}>
+  {figure && <ProjectFigure figure={figure} href={href} projectTitle={title} showCaption={project.collection !== "research"} />}
+  <div class="project-card-body">
+    <Heading class="project-card-title" id={titleId}>{href ? <a href={href}>{title}</a> : title}</Heading>
+    <p class="project-summary">{summary}</p>
+    {year && <time class="project-year" datetime={String(year)}>{year}</time>}
+    <ResourceLinks links={actions} context={title} buttons />
+  </div>
 </article>

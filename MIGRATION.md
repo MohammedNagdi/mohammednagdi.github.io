@@ -13,5 +13,5 @@
 - First production deployment: passed, run 47536391944 (https://github.com/MohammedNagdi/mohammednagdi.github.io/actions/runs/47536391944), commit 59cd862.
 - Live verification: 22 published resources matched the built files exactly, including all 10 content routes, referenced images/styles, and all four PDFs. Custom missing-page response returned HTTP 404 with the new site navigation. Browser checks covered phone/desktop layouts, both themes, persisted theme after reload, retained section anchors, and Back to top.
 - Legacy repository: renamed, local origin updated, README notice added, repository description corrected, and GitHub Actions disabled.
-- Legacy Pages: API deactivation returned HTTP 422 (GitHub does not allow deactivation through this call). Publishing must be disabled in Settings → Pages; it is not yet verified disabled.
+- Legacy Pages: unpublished in Safari and source branch set to None; GitHub confirmed the source was saved. API deactivation initially returned HTTP 422, so the setting was completed in GitHub’s interface.
 - Legacy fork detachment/privacy/archive: pending user sign-in and final detachment confirmation. Detach only personal-website-legacy, then make it private and archive it; never detach or archive the new active repository.
